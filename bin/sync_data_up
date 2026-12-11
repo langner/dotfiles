@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 # A script to synchronize a remote directory with a local one.
 # This uses rsync in archive/update/delete mode, so it is quite
 #   possible to loose data remotely is there are files there

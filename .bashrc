@@ -16,9 +16,6 @@ export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 # Some programs look for a default editor.
 export EDITOR="nano"
 
-# Stuff to do when starting Python.
-export PYTHONSTARTUP=~/.pythonrc
-
 # Personal TeX resources will be here.
 export TEXMFHOME=~/.texmf-var
 
