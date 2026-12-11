@@ -1,3 +1,0 @@
-[submodule ".vifm/colors"]
-	path = .vifm/colors
-	url = git@github.com:langner/vifm-colors.git
