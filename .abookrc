@@ -9,5 +9,3 @@ view OTHER = url, birthday, notes
 set address_style = eu
 set index_format = "{name:44} {email:33} {phone:22|workphone|mobile} {tags}"
 set sort_field = tags
-
-set www_command = "surf"

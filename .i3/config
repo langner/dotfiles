@@ -137,9 +137,6 @@ hide_edge_borders both
 for_window [instance="x-terminal-emulator"] floating enable
 for_window [instance="xterm"] floating enable
 
-# For quickly surfing the net
-for_window [instance="surf"] floating enable
-
 # Notification popups from xfce4 stuff
 for_window [instance="xfce4-notifyd"] floating enable
 
