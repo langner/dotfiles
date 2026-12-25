@@ -156,7 +156,8 @@ for_window [title=".*Google Chrome.*"] border pixel 0
 for_window [title=".*Firefox.*"] border pixel 0
 for_window [title=".*Vivaldi.*"] border pixel 0
 
-# Background image, compositor and no timeout.
+# X settins, background image, compositor and no timeout.
+exec_always --no-startup-id xrdb -merge ~/.Xresources
 exec_always --no-startup-id [[ -e /usr/bin/nitrogen ]] && nitrogen --restore
 exec_always --no-startup-id [[ -e /usr/bin/picom ]] && picom -b
 exec_always --no-startup-id xset s 0 0
