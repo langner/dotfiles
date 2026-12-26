@@ -8,6 +8,7 @@ esac
 # More possible paths with executables.
 export PATH=/opt/bin:$PATH
 export PATH=/usr/local/bin:$PATH
+export PATH=$HOME/.local/bin:$PATH
 export PATH=$HOME/bin:$PATH
 
 # Paths with extra libraries.
@@ -96,3 +97,4 @@ alias glr=get_line_row
 
 # Include private settings if the file exists.
 [[ -r ~/.bash_private ]] && . ~/.bash_private
+
