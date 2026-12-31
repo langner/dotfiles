@@ -42,8 +42,7 @@ bindsym $mod+Shift+asterisk move workspace 8
 bindsym $mod+Shift+parenleft move workspace 9
 bindsym $mod+Shift+parenright move workspace 10
 
-# Changing focus by jkl; or arrow keys
-bindsym $mod+semicolon focus right
+# Changing focus with arrow keys
 bindsym $mod+Left focus left
 bindsym $mod+Down focus down
 bindsym $mod+Up focus up
@@ -79,7 +78,6 @@ bindsym $mod+Shift+space floating toggle
 
 # Start a terminal
 bindsym $mod+Return exec i3-sensible-terminal
-bindsym $mod+c exec cosmic-term
 bindsym $mod+g exec gnome-terminal
 bindsym $mod+k exec kitty
 bindsym $mod+x exec xterm
@@ -162,3 +160,8 @@ exec_always --no-startup-id xset s 0 0
 
 # Don't focus or raise windows under mouse (needs click).
 focus_follows_mouse no
+
+exec --no-startup-id xrdb -merge ~/.Xresources
+
+# Agent interactions.
+bindsym $mod+c exec --no-startup-id test -x ~claude/bin/todo && kitty sudo -u claude ~claude/bin/todo
