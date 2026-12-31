@@ -1,5 +1,19 @@
 set $mod Mod4
 
+# Lock the screen after 10 idle minutes and before suspend.
+exec_always --no-startup-id xset s 600
+exec --no-startup-id xss-lock -- i3lock -c 000000
+
+# X settings, background image, and no timeout.
+exec_always --no-startup-id xrdb -merge ~/.Xresources
+exec_always --no-startup-id test -e /usr/bin/nitrogen && nitrogen --restore
+
+# Compositor on the GPU (glx); the default xrender backend was sluggish.
+exec_always --no-startup-id test -e /usr/bin/picom && picom -b --backend glx --vsync --use-damage --unredir-if-possible
+
+# Don't focus or raise windows under mouse (needs click).
+focus_follows_mouse no
+
 # Font for window titles, ISO 10646 = Unicode
 font pango:Ubuntu Mono 12
 
@@ -151,17 +165,6 @@ for_window [instance="display"] floating enable
 for_window [title=".*Google Chrome.*"] border pixel 0
 for_window [title=".*Firefox.*"] border pixel 0
 for_window [title=".*Vivaldi.*"] border pixel 0
-
-# X settins, background image, compositor and no timeout.
-exec_always --no-startup-id xrdb -merge ~/.Xresources
-exec_always --no-startup-id [[ -e /usr/bin/nitrogen ]] && nitrogen --restore
-exec_always --no-startup-id [[ -e /usr/bin/picom ]] && picom -b
-exec_always --no-startup-id xset s 0 0
-
-# Don't focus or raise windows under mouse (needs click).
-focus_follows_mouse no
-
-exec --no-startup-id xrdb -merge ~/.Xresources
 
 # Agent interactions.
 bindsym $mod+c exec --no-startup-id test -x ~claude/bin/todo && kitty sudo -u claude ~claude/bin/todo
